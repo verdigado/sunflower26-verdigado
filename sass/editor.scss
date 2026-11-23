@@ -1,0 +1,15 @@
+// Block editor stylesheet, recoloured the same way as the front end.
+// add_editor_style( '/assets/css/editor-style-compiled.css' ) in the parent
+// resolves through get_theme_file_path(), which looks in the child theme
+// first. Building this file therefore replaces the parent's editor stylesheet
+// instead of adding to it, and the editor shows the verdigado colours.
+
+$sunflower-assets-path: "../sunflower26/assets";
+
+// See sass/style.scss: GrueneType Neue must not be used here.
+$sunflower-load-gruenetype: false;
+
+// Must come first: it overrides $custom-colors before the parent declares it.
+@import "colors";
+// The parent editor stylesheet in full, rebuilt with the palette above.
+@import "../../sunflower26/sass/editor";

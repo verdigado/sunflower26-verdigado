@@ -1,0 +1,47 @@
+// verdigado colour palette.
+// This is the only place that defines how the theme looks. Sunflower 26 builds
+// every colour in its stylesheet from the eleven slots below, so overriding the
+// map here recolours the whole theme in one go. It has to be set before the
+// parent stylesheet is imported; $custom-colors is declared !default in
+// sunflower26/sass/_variables.scss.
+
+// The values come from sunflower-verdigado, the Sunflower 2.2.x child theme,
+// where they were named $violet1/2/3, $blue, $lightgray and $white. The mapping
+// follows the role each colour plays there:
+// $blue    #00354e  body text, archive and footer background  -> schwarzwald
+// $violet1 #a00057  links, accordion, top menu                -> tanne
+// $violet2 #e50064  link hover, h3, highlight button, submit  -> klee
+
+// Three slots have no verdigado counterpart and were chosen here. They are
+// marked CHOSEN below and are the first thing to revisit if something looks
+// wrong on the page.
+
+$custom-colors: (
+    // Darkest tone: body text in the light scheme, background in the green one.
+    "schwarzwald": #00354e,
+    // Primary: h1/h3, primary button, input border, pagination, top menu.
+    "tanne": #a00057,
+    // Accent: icons, highlight button in the green scheme.
+    "klee": #e50064,
+    // Bright accent: h2/h4/h6 and hover backgrounds. verdigado has no tone
+    // brighter than $violet2, so headings alternate dark and bright magenta.
+    "grashalm": #e50064,
+    // CHOSEN: replaces the sunflower yellow, which has no verdigado equivalent.
+    // Used for the inline sunflower logo (verdigado ships its own) and as the
+    // dropdown hover background, where a light neutral reads better than pink.
+    "sonne": #f2f2f2,
+    // Warm light background -> verdigado $lightgray.
+    "sand": #f2f2f2,
+    // Neutral grey for input text, carried over unchanged.
+    "maus": #374951,
+    // Light grey utility colour -> verdigado middlegray.
+    "kalk": #d3d3d3,
+    // CHOSEN: lightest background, used alternately with "sand" for quotes,
+    // meta boxes and the latest posts block. It has to stay distinguishable
+    // from it, so this is the faintest tint of the brand magenta, not a grey.
+    "gruener-sand": #fbf4f7,
+    "white": #fff,
+    // CHOSEN: blue accent of the highlight button. Kept blue rather than
+    // flattened into magenta, matching the verdigado footer.
+    "himmel": #00354e,
+);

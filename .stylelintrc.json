@@ -1,0 +1,18 @@
+{
+    "extends": [
+        "@wordpress/stylelint-config/scss-stylistic"
+    ],
+    "ignoreFiles": [
+        "style.css",
+        "assets/css/editor-style-compiled.css"
+    ],
+    "rules": {
+        "@stylistic/indentation": 4,
+        "no-descending-specificity": null,
+        "block-no-empty": null,
+        "no-duplicate-selectors": null,
+        "selector-class-pattern": null,
+        "function-url-quotes": null,
+        "scss/no-global-function-names": null
+    }
+}

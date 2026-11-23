@@ -1,0 +1,141 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"color": "#00354e",
+					"name": "Schwarz",
+					"slug": "black"
+				},
+				{
+					"color": "#a00057",
+					"name": "Rot",
+					"slug": "tanne"
+				},
+				{
+					"color": "#e50064",
+					"name": "Pink",
+					"slug": "klee"
+				},
+				{
+					"color": "#e50064",
+					"name": "Pink hell",
+					"slug": "grashalm"
+				},
+				{
+					"color": "#f2f2f2",
+					"name": "Hellgrau",
+					"slug": "sonne"
+				},
+				{
+					"color": "#f2f2f2",
+					"name": "Hellgrau",
+					"slug": "sand"
+				},
+				{
+					"color": "#fbf4f7",
+					"name": "Rosé",
+					"slug": "gruener-sand"
+				},
+				{
+					"color": "#374951",
+					"name": "Maus",
+					"slug": "gray"
+				},
+				{
+					"color": "#d3d3d3",
+					"name": "Mittelgrau",
+					"slug": "kalk"
+				},
+				{
+					"color": "#ffffff",
+					"name": "Weiß",
+					"slug": "white"
+				},
+				{
+					"color": "#00354e",
+					"name": "Blau",
+					"slug": "himmel"
+				}
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"fontFace": [
+						{
+							"fontFamily": "PT Sans",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"src": [
+								"file:./assets/fonts/pt-sans-v17-latin_latin-ext-regular.woff2",
+								"file:./assets/fonts/pt-sans-v17-latin_latin-ext-regular.ttf"
+							]
+						},
+						{
+							"fontFamily": "PT Sans",
+							"fontStretch": "normal",
+							"fontStyle": "italic",
+							"fontWeight": "400",
+							"src": [
+								"file:./assets/fonts/pt-sans-v17-latin_latin-ext-italic.woff2",
+								"file:./assets/fonts/pt-sans-v17-latin_latin-ext-italic.ttf"
+							]
+						},
+						{
+							"fontFamily": "PT Sans",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "700",
+							"src": [
+								"file:./assets/fonts/pt-sans-v17-latin_latin-ext-700.woff2",
+								"file:./assets/fonts/pt-sans-v17-latin_latin-ext-700.ttf"
+							]
+						},
+						{
+							"fontFamily": "PT Sans",
+							"fontStretch": "normal",
+							"fontStyle": "italic",
+							"fontWeight": "700",
+							"src": [
+								"file:./assets/fonts/pt-sans-v17-latin_latin-ext-700italic.woff2",
+								"file:./assets/fonts/pt-sans-v17-latin_latin-ext-700italic.ttf"
+							]
+						}
+					],
+					"fontFamily": "\"PT Sans\", sans-serif",
+					"name": "PT Sans",
+					"slug": "pt-sans"
+				},
+				{
+					"slug": "gruenetypeneue",
+					"name": "Sarabun",
+					"fontFamily": "Sarabun, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Sarabun",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"src": [
+								"file:./assets/fonts/sarabun-v12-latin-regular.woff"
+							]
+						},
+						{
+							"fontFamily": "Sarabun",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "700",
+							"src": [
+								"file:./assets/fonts/Sarabun-Bold.ttf"
+							]
+						}
+					]
+				}
+			]
+		}
+	}
+}

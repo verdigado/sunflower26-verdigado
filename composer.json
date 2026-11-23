@@ -1,0 +1,40 @@
+{
+	"name": "verdigado/sunflower26-verdigado",
+	"type": "wordpress-theme",
+	"description": "Sunflower 26 child theme in the verdigado colours",
+	"keywords": [
+		"WordPress",
+		"Themes"
+	],
+	"homepage": "https://git.verdigado.com/verdigado/sunflower26-verdigado",
+	"license": "GPL-2.0-or-later",
+	"authors": [
+		{
+			"name": "verdigado eG",
+			"homepage": "https://verdigado.com"
+		}
+	],
+	"require": {
+		"php": "^8.4"
+	},
+	"require-dev": {
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+		"php-parallel-lint/php-parallel-lint": "^1.4",
+		"squizlabs/php_codesniffer": "^3.13",
+		"wp-coding-standards/wpcs": "^3.4"
+	},
+	"scripts": {
+		"lint:wpcs": "@php ./vendor/bin/phpcs",
+		"lint:wpcs:fix": "@php ./vendor/bin/phpcbf",
+		"lint:php": "@php ./vendor/bin/parallel-lint --exclude vendor --exclude node_modules ."
+	},
+	"support": {
+		"issues": "https://git.verdigado.com/verdigado/sunflower26-verdigado/issues",
+		"source": "https://git.verdigado.com/verdigado/sunflower26-verdigado"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		}
+	}
+}

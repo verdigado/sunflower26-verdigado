@@ -1,0 +1,21 @@
+{
+  "name": "sunflower26-verdigado",
+  "version": "1.0.0",
+  "description": "Sunflower 26 child theme in the verdigado colours",
+  "private": true,
+  "comment": "The toolchain and the Sass sources both come from the parent theme, so this theme has no node_modules of its own. Run `npm install` in ../sunflower26 once.",
+  "scripts": {
+    "compile:css": "../sunflower26/node_modules/.bin/sass --no-source-map --quiet-deps --load-path=../sunflower26/node_modules sass/style.scss style.css && npm run strip-header",
+    "compile:editor": "../sunflower26/node_modules/.bin/sass --no-source-map --quiet-deps --load-path=../sunflower26/node_modules sass/editor.scss assets/css/editor-style-compiled.css",
+    "compile:all": "npm run compile:css && npm run compile:editor",
+    "strip-header": "node bin/strip-parent-header.mjs style.css",
+    "watch:all": "../sunflower26/node_modules/.bin/sass --watch --no-source-map --quiet-deps --load-path=../sunflower26/node_modules sass/style.scss:style.css sass/editor.scss:assets/css/editor-style-compiled.css",
+    "lint:scss": "../sunflower26/node_modules/.bin/stylelint --config-basedir ../sunflower26 'sass/**/*.scss'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "ssh://git@git.verdigado.com/verdigado/sunflower26-verdigado.git"
+  },
+  "author": "verdigado eG",
+  "license": "GPL-2.0-or-later"
+}

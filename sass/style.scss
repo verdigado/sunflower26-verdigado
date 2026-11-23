@@ -1,0 +1,30 @@
+/*!
+Theme Name: Sunflower 26 verdigado
+Theme URI: https://sunflower-theme.de
+Author: verdigado eG
+Author URI: https://verdigado.com
+Description: Sunflower 26 child theme in the verdigado colours
+Template: sunflower26
+Version: 1.0.0
+Requires PHP: 8.4
+License: GNU General Public License v2 or later
+License URI: LICENSE
+Text Domain: sunflower26-verdigado
+Update URI: false
+
+This theme, like WordPress, is licensed under the GPL.
+*/
+
+// Images, fonts and vendor assets stay in the parent theme. The compiled
+// style.css sits next to it, so url() paths have to point one level up.
+$sunflower-assets-path: "../sunflower26/assets";
+
+// GrueneType Neue is licensed to BÜNDNIS 90/DIE GRÜNEN and must not be used
+// here, so its @font-face is left out of the build. theme.json points the
+// gruenetypeneue preset at Sarabun, which is what sunflower-verdigado used.
+$sunflower-load-gruenetype: false;
+
+// Must come first: it overrides $custom-colors before the parent declares it.
+@import "colors";
+// The parent stylesheet in full, rebuilt with the palette above.
+@import "../../sunflower26/sass/style";
