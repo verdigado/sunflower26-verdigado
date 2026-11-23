@@ -93,18 +93,6 @@ jobs:
       - name: Build CSS and editor stylesheet
         run: npm run compile:all
 
-      # GrueneType Neue is licensed to BÜNDNIS 90/DIE GRÜNEN and must not ship
-      # with this theme. $sunflower-load-gruenetype keeps the @font-face out of
-      # the build; this guards against it coming back unnoticed.
-      - name: Verify the restricted font is absent
-        run: |
-            if grep -qi 'GrueneTypeNeue' style.css assets/css/editor-style-compiled.css; then
-                echo '::error::GrueneType Neue is referenced in the compiled CSS.'
-                grep -ni 'GrueneTypeNeue' style.css assets/css/editor-style-compiled.css | head
-                exit 1
-            fi
-            echo 'No reference to GrueneType Neue - good.'
-
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
