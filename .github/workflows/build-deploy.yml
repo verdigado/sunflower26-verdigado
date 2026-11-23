@@ -1,0 +1,207 @@
+name: Build and Deploy
+
+on:
+  release:
+    types: [published]
+
+env:
+  NODE_VERSION: 24
+  PARENT_REPO: verdigado/sunflower
+  # Releases of Sunflower 26 are cut from main, so main is the line this theme
+  # follows and usually sits close to the last release. Picking the newest tag
+  # instead would be wrong: the repository maintains the 2.2.x predecessor from
+  # the same tag namespace, and GitHub's "latest release" goes by tag date.
+  PARENT_REF: main
+
+permissions:
+  contents: write
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    env:
+      PROJECT_ROOT: ${{ github.workspace }}/sunflower26-verdigado
+      PARENT_ROOT: ${{ github.workspace }}/sunflower26
+
+    defaults:
+      run:
+        working-directory: ${{ env.PROJECT_ROOT }}
+
+    if: |
+      ${{
+        startsWith(github.event.release.tag_name, 'v') &&
+        ! ( contains(github.event.release.tag_name, '-alpha') ||
+        contains(github.event.release.tag_name, '-beta') ||
+        contains(github.event.release.tag_name, '-rc') )
+      }}
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+            path: sunflower26-verdigado
+
+      - name: Check theme version against tag
+        run: |
+            THEME_VERSION=$(grep -i '^Version:' sass/style.scss | sed -r 's/Version:\s*//I')
+            echo "Version in style.scss: $THEME_VERSION"
+            if [ "v$THEME_VERSION" != "${{ github.event.release.tag_name }}" ]; then
+                echo "::error::Tag is ${{ github.event.release.tag_name }} but style.scss says $THEME_VERSION."
+                exit 1
+            fi
+
+      # sass/style.scss imports ../../sunflower26/sass/style, so the parent has
+      # to sit next to this theme under exactly that directory name.
+      - name: Check out parent theme
+        uses: actions/checkout@v6
+        with:
+            repository: ${{ env.PARENT_REPO }}
+            ref: ${{ env.PARENT_REF }}
+            path: sunflower26
+
+      # main moves, so note what this release was actually built from.
+      - name: Record parent revision
+        id: parent
+        working-directory: ${{ env.PARENT_ROOT }}
+        run: |
+            echo "rev=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+            echo "subject=$(git log -1 --format=%s)" >> "$GITHUB_OUTPUT"
+            echo "Parent: $(git log -1 --format='%h %s')"
+
+      - uses: actions/setup-node@v6
+        with:
+            node-version: ${{ env.NODE_VERSION }}
+
+      - name: Cache parent node_modules
+        uses: actions/cache@v5
+        id: npm-cache
+        with:
+            path: ${{ env.PARENT_ROOT }}/node_modules
+            key: ${{ runner.os }}-parent-${{ hashFiles('sunflower26/package-lock.json') }}
+            restore-keys: |
+                ${{ runner.os }}-parent-
+
+      # This theme has no dependencies of its own: both the toolchain (sass,
+      # stylelint) and the Bootstrap and Font Awesome sources come from here.
+      - name: Install parent npm packages
+        if: steps.npm-cache.outputs.cache-hit != 'true'
+        working-directory: ${{ env.PARENT_ROOT }}
+        run: npm install
+
+      - name: Lint SCSS
+        run: npm run lint:scss
+
+      - name: Build CSS and editor stylesheet
+        run: npm run compile:all
+
+      # GrueneType Neue is licensed to BÜNDNIS 90/DIE GRÜNEN and must not ship
+      # with this theme. $sunflower-load-gruenetype keeps the @font-face out of
+      # the build; this guards against it coming back unnoticed.
+      - name: Verify the restricted font is absent
+        run: |
+            if grep -qi 'GrueneTypeNeue' style.css assets/css/editor-style-compiled.css; then
+                echo '::error::GrueneType Neue is referenced in the compiled CSS.'
+                grep -ni 'GrueneTypeNeue' style.css assets/css/editor-style-compiled.css | head
+                exit 1
+            fi
+            echo 'No reference to GrueneType Neue - good.'
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+            php-version: 8.4
+            tools: cs2pr
+
+      - name: Install composer packages
+        run: composer install
+
+      - name: Run PHPCS checks
+        id: phpcs
+        continue-on-error: true
+        run: vendor/bin/phpcs --report-full --report-checkstyle=./phpcs-report.xml .
+
+      - name: Show PHPCS results
+        if: ${{ always() && steps.phpcs.outcome == 'failure' }}
+        run: cs2pr ./phpcs-report.xml
+
+      # Everything the theme needs at runtime, without the sources and tooling.
+      # The top level directory in the archive is what WordPress installs as.
+      - name: Make bundle
+        working-directory: ${{ github.workspace }}
+        run: |
+            zip -r "sunflower26-verdigado-${{ github.event.release.tag_name }}.zip" sunflower26-verdigado \
+                -x 'sunflower26-verdigado/.git/*' \
+                   'sunflower26-verdigado/.github/*' \
+                   'sunflower26-verdigado/node_modules/*' \
+                   'sunflower26-verdigado/vendor/*' \
+                   'sunflower26-verdigado/sass/*' \
+                   'sunflower26-verdigado/bin/*' \
+                   'sunflower26-verdigado/.gitignore' \
+                   'sunflower26-verdigado/.stylelintrc.json' \
+                   'sunflower26-verdigado/Makefile' \
+                   'sunflower26-verdigado/README.md' \
+                   'sunflower26-verdigado/composer.json' \
+                   'sunflower26-verdigado/composer.lock' \
+                   'sunflower26-verdigado/package.json' \
+                   'sunflower26-verdigado/package-lock.json' \
+                   'sunflower26-verdigado/phpcs.xml' \
+                   'sunflower26-verdigado/phpcs-report.xml' \
+                   '*.map'
+            unzip -l "sunflower26-verdigado-${{ github.event.release.tag_name }}.zip"
+
+      - name: Record the parent version in the job summary
+        run: |
+            {
+                echo "### Build"
+                echo ""
+                echo "| | |"
+                echo "|---|---|"
+                echo "| Theme | ${{ github.event.release.tag_name }} |"
+                echo "| Built against | ${{ env.PARENT_REPO }} ${{ env.PARENT_REF }} @ ${{ steps.parent.outputs.rev }} |"
+                echo "| Parent commit | ${{ steps.parent.outputs.subject }} |"
+            } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: fail on fork
+        if: github.repository_owner != 'verdigado'
+        run: exit 1
+
+      - name: Upload Release
+        uses: ncipollo/release-action@v1
+        with:
+            artifacts: '${{ github.workspace }}/sunflower26-verdigado-${{ github.event.release.tag_name }}.zip'
+            makeLatest: true
+            prerelease: false
+            allowUpdates: true
+            omitBodyDuringUpdate: true
+            token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Provide deploy_key
+        env:
+            DEPLOY_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+            SSH_USER: 'github-ci'
+            SSH_HOST: 'wordpress05.gcms.verdigado.net'
+        run: |
+            mkdir -p "$HOME/.ssh"
+            echo "$DEPLOY_KEY" > "$HOME/.ssh/production.key"
+            chmod 600 "$HOME/.ssh/production.key"
+            cat >> ~/.ssh/config <<END
+            Host production
+              HostName $SSH_HOST
+              User $SSH_USER
+              IdentityFile ~/.ssh/production.key
+              StrictHostKeyChecking no
+            END
+
+      - name: save version
+        run: echo ${{ github.event.release.tag_name }} > version.txt
+
+      # The theme header declares
+      # Update URI: https://sunflower-theme.de/updateserver/sunflower26-verdigado/
+      # and sunflower_update_theme() in the parent posts the installed version
+      # there. The update server answers from the files dropped here.
+      - name: rsync zipfile and version
+        working-directory: ${{ github.workspace }}
+        run: |
+            rsync -a \
+                "sunflower26-verdigado-${{ github.event.release.tag_name }}.zip" \
+                sunflower26-verdigado/version.txt \
+                production:/var/www/updateserver/sunflower26-verdigado/

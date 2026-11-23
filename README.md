@@ -1,8 +1,7 @@
 # sunflower26-verdigado
 
-Child theme for [Sunflower 26](https://sunflower-theme.de) in the verdigado
-colours. The colour values are carried over from `sunflower-verdigado`, the
-child theme for Sunflower 2.2.x.
+Child theme for [Sunflower 26](https://sunflower-theme.de) with fonts and
+colours of verdigado eG.
 
 ## How the colours work
 
@@ -10,8 +9,7 @@ Sunflower 26 builds every colour in its stylesheet from a single Sass map,
 `$custom-colors`, declared `!default` in `sunflower26/sass/_variables.scss`.
 This theme sets that map to the verdigado palette in `sass/_colors.scss` and
 then imports the parent stylesheet, so the whole theme is recoloured from one
-place. Three slots have no verdigado counterpart and were chosen rather than
-taken over; they are marked in `sass/_colors.scss`.
+place.
 
 Because the result is a full rebuild rather than a set of overrides,
 `functions.php` re-registers the `sunflower-style` handle to point here instead
@@ -40,8 +38,7 @@ PT Sans is also openly licensed. To put the whole theme on Sarabun, point the
 `pt-sans` preset at it as well - note that roughly 25 places in the parent
 stylesheet still hard-code `"PT Sans", sans-serif` and would not follow.
 
-Sarabun is licensed under the SIL Open Font License. The regular face comes
-from `sunflower-verdigado`, the bold face from `sunflower-landingpage`.
+Sarabun is licensed under the SIL Open Font License.
 
 ## Requirements
 
@@ -96,8 +93,52 @@ composer install
 The theme requires PHP 8.4. Unlike the parent it has no runtime dependencies,
 so `vendor/` is only needed for linting and is not shipped.
 
+## Continuous integration
+
+Both workflows check the parent theme out next to this one as `sunflower26`,
+because `sass/style.scss` reaches it through `../../sunflower26/sass/style`.
+The directory name is part of that path and must not change.
+
+| Workflow | Trigger | Does |
+|---|---|---|
+| `build-test.yml` | push and PR on `main`, manual | lint, build, PHPCS |
+| `build-deploy.yml` | published release | the same, then attaches the ZIP to the release and rsyncs it to the update server |
+
+Both build against the parent's `main` branch, which is where releases of
+Sunflower 26 are cut from. Picking the newest tag instead would be wrong: the
+repository maintains the 2.2.x predecessor from the same tag namespace, and
+GitHub's "latest release" goes by tag date, so it can point at a 2.2.x patch.
+
+The parent's own version number never reaches the built artifact - the theme
+header comes from `sass/style.scss` here, and the parent's is stripped - so
+this only affects the CSS rules themselves. What it does mean is that a release
+carries whatever was on `main` at build time, including commits not yet
+released upstream. Every run therefore records the parent revision it used in
+its job summary. `build-test.yml` takes an optional `parent_ref` input to build
+against a tag or another branch instead.
+
+Both workflows fail if `GrueneTypeNeue` shows up in the compiled CSS.
+
+## Updates
+
+The theme header declares
+
+```
+Update URI: https://sunflower-theme.de/updateserver/sunflower26-verdigado/
+```
+
+WordPress fires `update_themes_sunflower-theme.de` for every installed theme
+pointing at that host, and `sunflower_update_theme()` in the parent posts the
+installed version to the URI above. The release workflow puts the ZIP and
+`version.txt` into `/var/www/updateserver/sunflower26-verdigado/` for it to
+answer from.
+
+This needs the update server to serve that directory as its own endpoint. The
+theme side is in place; the server side is configured outside this repository.
+
 ## After a parent update
 
-The stylesheet is compiled from the parent's sources, so it does not pick up
-parent changes on its own. Run `npm run compile:all` again after updating
-`../sunflower26`.
+The stylesheet is compiled from the parent's sources, so a local build does not
+pick up parent changes on its own. Update `../sunflower26` and run
+`npm run compile:all` again. CI always takes the parent's latest release, so a
+new release of this theme picks it up by itself.

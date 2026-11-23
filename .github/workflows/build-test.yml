@@ -1,0 +1,120 @@
+name: Build Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - reopened
+      - synchronize
+  workflow_dispatch:
+    inputs:
+      parent_ref:
+        description: 'Build against this ref of the parent theme instead of its latest release, e.g. v3.0.14 or main'
+        required: false
+        type: string
+
+env:
+  NODE_VERSION: 24
+  PARENT_REPO: verdigado/sunflower
+  # Releases of Sunflower 26 are cut from main, so main is the line this theme
+  # follows and usually sits close to the last release. Picking the newest tag
+  # instead would be wrong: the repository maintains the 2.2.x predecessor from
+  # the same tag namespace, and GitHub's "latest release" goes by tag date.
+  PARENT_REF: main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      PROJECT_ROOT: ${{ github.workspace }}/sunflower26-verdigado
+      PARENT_ROOT: ${{ github.workspace }}/sunflower26
+
+    defaults:
+      run:
+        working-directory: ${{ env.PROJECT_ROOT }}
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+            path: sunflower26-verdigado
+
+      # sass/style.scss imports ../../sunflower26/sass/style, so the parent has
+      # to sit next to this theme under exactly that directory name.
+      - name: Check out parent theme
+        uses: actions/checkout@v6
+        with:
+            repository: ${{ env.PARENT_REPO }}
+            ref: ${{ inputs.parent_ref || env.PARENT_REF }}
+            path: sunflower26
+
+      # main moves, so note what the stylesheet was actually built from.
+      - name: Record parent revision
+        id: parent
+        working-directory: ${{ env.PARENT_ROOT }}
+        run: |
+            echo "rev=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+            echo "Parent: $(git log -1 --format='%h %s')"
+
+      - uses: actions/setup-node@v6
+        with:
+            node-version: ${{ env.NODE_VERSION }}
+
+      - name: Cache parent node_modules
+        uses: actions/cache@v5
+        id: npm-cache
+        with:
+            path: ${{ env.PARENT_ROOT }}/node_modules
+            key: ${{ runner.os }}-parent-${{ hashFiles('sunflower26/package-lock.json') }}
+            restore-keys: |
+                ${{ runner.os }}-parent-
+
+      # This theme has no dependencies of its own: both the toolchain (sass,
+      # stylelint) and the Bootstrap and Font Awesome sources come from here.
+      - name: Install parent npm packages
+        if: steps.npm-cache.outputs.cache-hit != 'true'
+        working-directory: ${{ env.PARENT_ROOT }}
+        run: npm install
+
+      - name: Lint SCSS
+        run: npm run lint:scss
+
+      - name: Build CSS and editor stylesheet
+        run: npm run compile:all
+
+      # GrueneType Neue is licensed to BÜNDNIS 90/DIE GRÜNEN and must not ship
+      # with this theme. $sunflower-load-gruenetype keeps the @font-face out of
+      # the build; this guards against it coming back unnoticed.
+      - name: Verify the restricted font is absent
+        run: |
+            if grep -qi 'GrueneTypeNeue' style.css assets/css/editor-style-compiled.css; then
+                echo '::error::GrueneType Neue is referenced in the compiled CSS.'
+                grep -ni 'GrueneTypeNeue' style.css assets/css/editor-style-compiled.css | head
+                exit 1
+            fi
+            echo 'No reference to GrueneType Neue - good.'
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+            php-version: 8.4
+            tools: cs2pr
+
+      - name: Install composer packages
+        run: composer install
+
+      - name: Run PHPCS checks
+        id: phpcs
+        continue-on-error: true
+        run: vendor/bin/phpcs --report-full --report-checkstyle=./phpcs-report.xml .
+
+      - name: Show PHPCS results in PR
+        if: ${{ always() && steps.phpcs.outcome == 'failure' }}
+        run: cs2pr ./phpcs-report.xml
+
+      - name: Lint PHP syntax
+        run: composer lint:php
