@@ -40,6 +40,31 @@ stylesheet still hard-code `"PT Sans", sans-serif` and would not follow.
 
 Sarabun is licensed under the SIL Open Font License.
 
+## Header images
+
+The header carries two verdigado marks instead of the parent's text brand and
+Sunflower logo:
+
+| Slot | File | Shown as |
+|---|---|---|
+| Brand, far left | `assets/img/claim-logo.png` | the wordmark "verdigado! IT_with_attitude" |
+| Logo, in the menu bar | `assets/img/verdigado_logo_square.svg` | the "V" |
+
+Both are placed by `template-parts/header-standard.php`, a copy of the
+parent's template. Only two spots differ from it: the brand anchor prints
+`sunflower26_verdigado_print_claim()` in place of the two `bloginfo()` lines,
+and the logo slot prints `sunflower26_verdigado_print_logo()` ahead of the
+parent's Customizer and Sunflower fallbacks. **After a parent release, diff
+this file against the parent's and carry over anything else that changed.**
+
+The logo is shipped with the theme rather than read from the Customizer, so a
+site needs no upload to look right. The wordmark is
+`Bild_Logo_verdigado.png` from verdigado.com, cropped from 1875x1250 to the
+980x289 the glyphs occupy - 96 per cent of the original file was `#f2f2f2`
+canvas. That flat background is keyed to transparent, so the mark also sits
+on the dark colour scheme; anti-aliased edges keep their blend towards the
+grey and can show a hairline there.
+
 ## Requirements
 
 The parent theme must sit next to this one as `../sunflower26` with its

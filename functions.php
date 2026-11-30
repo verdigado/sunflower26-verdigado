@@ -28,6 +28,41 @@ if ( ! defined( 'SUNFLOWER_THEME' ) ) {
 require_once __DIR__ . '/functions/update.php';
 
 /**
+ * Print the verdigado wordmark into the brand slot on the far left.
+ *
+ * This replaces the two skewed text lines the parent puts there, which carry
+ * the site title and tagline. The image is the claim as verdigado draws it,
+ * cropped to the glyphs; the surrounding canvas of the original file was
+ * removed, see README.
+ *
+ * The anchor around it comes from the template, so only the image is printed.
+ */
+function sunflower26_verdigado_print_claim() {
+	printf(
+		'<img src="%s" class="brand-claim" alt="verdigado! IT_with_attitude" width="980" height="289">',
+		esc_url( sunflower_parent_or_child( 'assets/img/claim-logo.png' ) )
+	);
+}
+
+/**
+ * Print the verdigado "V" into the logo slot of the menu bar.
+ *
+ * The parent puts the custom logo from the Customizer here and falls back to
+ * the Sunflower mark. This theme ships its own logo instead, so no site using
+ * it has to upload one. The markup matches what the_custom_logo() produces,
+ * which is what the parent stylesheet sizes and repositions - in the sticky
+ * header and in the mobile menu as well.
+ */
+function sunflower26_verdigado_print_logo() {
+	printf(
+		'<a href="%s" rel="home" class="custom-logo-link"><img src="%s" class="custom-logo" alt="%s"></a>',
+		esc_url( home_url( '/' ) ),
+		esc_url( sunflower_parent_or_child( 'assets/img/verdigado_logo_square.svg' ) ),
+		esc_attr( get_bloginfo( 'name' ) )
+	);
+}
+
+/**
  * Serve the recoloured stylesheet in place of the parent's.
  *
  * Our style.css is a full rebuild of the parent's, not a set of overrides, so

@@ -1,0 +1,46 @@
+@use "sass:map";
+
+// Rules that go beyond recolouring the parent. Everything here is imported
+// after the parent stylesheet, so plain overrides win on source order and
+// need no extra specificity.
+
+
+// --- Page background ---------------------------------------------------
+// verdigado pages sit on a light grey and the content blocks carry no
+// background of their own. That needs no further rules: "sand" is already
+// #f2f2f2 in the palette, so article cards and the sand footer land on the
+// same tone and stop reading as separate surfaces. Only the page itself was
+// still white, because nothing in the parent paints it - the white comes
+// from Bootstrap's body default.
+
+body {
+    background-color: map.get($custom-colors, "sand");
+}
+
+
+// --- Brand -------------------------------------------------------------
+// Two images replace what the parent draws in the header: the wordmark takes
+// the brand slot on the far left, where the parent prints site title and
+// tagline in skewed boxes, and the "V" takes the logo slot inside the menu
+// bar. Both are placed by template-parts/header-standard.php, so none of the
+// parent's .label-top / .label-bottom rules apply any more.
+
+.top-bar .brand-left .brand-claim {
+    // The file is 980x289, so 60px of height make it 203px wide. The parent
+    // reserves --width-brand-left (350px) for this slot and keeps 80px of it
+    // free for the hamburger, which leaves room to spare.
+    height: 60px;
+    width: auto;
+}
+
+// The logo is an SVG sized in percentages and therefore has no intrinsic
+// width. As a flex item with width: auto - what the parent sets - it
+// collapses to zero, so both axes are pinned here. Same selector as the
+// parent's and later in the file, so it wins without added specificity.
+// This is the only rule needed: every step where the parent shrinks the slot,
+// below 1500px and in the sticky header, is a max-width / max-height pair,
+// and those still clamp the fixed size down to 46px.
+.top-bar .right-bar__content > .custom-logo-link .custom-logo {
+    width: 60px;
+    height: 60px;
+}

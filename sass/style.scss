@@ -28,3 +28,5 @@ $sunflower-load-gruenetype: false;
 @import "colors";
 // The parent stylesheet in full, rebuilt with the palette above.
 @import "../../sunflower26/sass/style";
+// Everything the palette alone cannot express. Last, so it can override.
+@import "verdigado";

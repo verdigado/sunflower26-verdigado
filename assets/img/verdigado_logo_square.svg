@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1750 1750" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g id="ArtBoard1" transform="matrix(0.69828,0,0,0.698778,-1623.07,624.026)">
+        <rect x="2324.38" y="-893.024" width="2506.16" height="2504.37" style="fill:none;"/>
+        <clipPath id="_clip1">
+            <rect x="2324.38" y="-893.024" width="2506.16" height="2504.37"/>
+        </clipPath>
+        <g clip-path="url(#_clip1)">
+            <g transform="matrix(5.96704,0,0,5.96279,-2085.83,-331.447)">
+                <path d="M985.111,0.699L907.652,237.998L996.147,237.998L1073.6,0.699L985.111,0.699Z" style="fill:rgb(238,35,113);fill-rule:nonzero;"/>
+                <path d="M985.111,0.699L907.652,237.998L996.147,237.998L985.111,0.699Z" style="fill:rgb(157,28,99);fill-rule:nonzero;"/>
+                <path d="M964.943,138.398C948.406,137.796 917.482,140.793 874.702,144.945C692.549,162.619 317.303,199.013 0,66.764L0,74.786C183.465,150.589 385.621,170.67 558.904,170.67C686.351,170.67 798.194,159.82 875.418,152.322C917.915,148.2 948.593,145.24 964.955,145.811L1840,111.12L1840,103.694L964.943,138.398Z" style="fill:rgb(3,63,83);fill-rule:nonzero;"/>
+                <path d="M970.299,166.189L970.047,166.183L969.794,166.213C862.891,179.253 768.083,154.25 667.716,127.784C496.701,82.683 303.62,31.786 0.001,159.69L0.001,167.729C303,39.278 495.431,90.018 665.82,134.951C766.82,161.585 862.217,186.745 970.444,173.609L1840,186.059L1840,178.645L970.299,166.189Z" style="fill:rgb(3,63,83);fill-rule:nonzero;"/>
+                <path d="M970.432,151.952C884.808,135.777 476.122,91.578 0.001,162.242L0.001,169.734C476.23,98.901 884.79,143.233 969.415,159.312L969.782,159.378L1840,148.402L1840,140.988L970.432,151.952Z" style="fill:rgb(3,63,83);fill-rule:nonzero;"/>
+                <path d="M830.088,0.699L907.655,237.998L996.15,237.998L918.583,0.699L830.088,0.699Z" style="fill:rgb(238,35,113);fill-rule:nonzero;"/>
+            </g>
+        </g>
+    </g>
+</svg>
