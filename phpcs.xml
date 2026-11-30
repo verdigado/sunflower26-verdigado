@@ -3,7 +3,7 @@
 
 	<description>WordPress coding standards for the verdigado child theme.</description>
 
-	<!-- Only functions.php is ours; everything else is generated or vendored. -->
+	<!-- Only functions/ and functions.php are ours; everything else is generated or vendored. -->
 	<exclude-pattern>/vendor/*</exclude-pattern>
 	<exclude-pattern>/node_modules/*</exclude-pattern>
 	<exclude-pattern>/assets/*</exclude-pattern>

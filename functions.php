@@ -19,6 +19,14 @@ if ( ! defined( 'SUNFLOWER_THEME' ) ) {
 	define( 'SUNFLOWER_THEME', 'verdigado' );
 }
 
+/*
+ * Update check for this theme. The parent's handler only answers for the
+ * 'sunflower26' slug, and a child theme's functions.php is only loaded while
+ * the child is active, so each Sunflower theme on the update server carries
+ * its own handler - same pattern as the other child themes.
+ */
+require_once __DIR__ . '/functions/update.php';
+
 /**
  * Serve the recoloured stylesheet in place of the parent's.
  *

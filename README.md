@@ -127,14 +127,18 @@ The theme header declares
 Update URI: https://sunflower-theme.de/updateserver/sunflower26-verdigado/
 ```
 
-WordPress fires `update_themes_sunflower-theme.de` for every installed theme
-pointing at that host, and `sunflower_update_theme()` in the parent posts the
-installed version to the URI above. The release workflow puts the ZIP and
-`version.txt` into `/var/www/updateserver/sunflower26-verdigado/` for it to
-answer from.
+`functions/update.php` registers an update handler for the theme's own slug
+and posts the installed version to the URI above, mirroring the parent's own
+`functions/update.php` - every Sunflower theme on the update server carries
+its own handler, the parent's answers for `sunflower26` only. Because the
+handler lives in the child, it only runs while this theme is active; an
+installed-but-inactive theme gets no update offers, the same behaviour as the
+other Sunflower child themes.
 
-This needs the update server to serve that directory as its own endpoint. The
-theme side is in place; the server side is configured outside this repository.
+The release workflow puts the ZIP and `version.txt` into
+`/var/www/updateserver/sunflower26-verdigado/` for the server to answer from.
+That directory needs its own `index.php` like the other slugs have; the theme
+side is in place, the server side is configured outside this repository.
 
 ## After a parent update
 
