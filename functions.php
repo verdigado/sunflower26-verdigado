@@ -27,6 +27,13 @@ if ( ! defined( 'SUNFLOWER_THEME' ) ) {
  */
 require_once __DIR__ . '/functions/update.php';
 
+/*
+ * Swaps the hard-coded Sunflower colours in the inherited block patterns for
+ * the verdigado ones. Everything the patterns express as a preset slug is
+ * already handled by theme.json.
+ */
+require_once __DIR__ . '/functions/block-patterns.php';
+
 /**
  * Print the verdigado wordmark into the brand slot on the far left.
  *
