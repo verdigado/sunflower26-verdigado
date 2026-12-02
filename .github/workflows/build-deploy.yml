@@ -13,8 +13,10 @@ env:
   # the same tag namespace, and GitHub's "latest release" goes by tag date.
   PARENT_REF: main
 
+# contents: push the bump branch, pull-requests: open the bump PR afterwards.
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   build-deploy:
@@ -39,6 +41,10 @@ jobs:
       - uses: actions/checkout@v6
         with:
             path: sunflower26-verdigado
+            # The release event checks out the tag. The bump step at the end
+            # branches off main instead, and pushing that branch from a
+            # shallow clone is refused, so fetch the full history.
+            fetch-depth: 0
 
       - name: Check theme version against tag
         run: |
@@ -193,3 +199,55 @@ jobs:
                 "sunflower26-verdigado-${{ github.event.release.tag_name }}.zip" \
                 sunflower26-verdigado/version.txt \
                 production:/var/www/updateserver/sunflower26-verdigado/
+
+      # A release is cut from main, and the version it carries is the one just
+      # published. Move main on by one patch level so the next release needs no
+      # hand edit. The theme header lives in sass/style.scss; style.css is
+      # generated and not in the repository, so that is the only file to touch.
+      - name: Create version bump PR
+        env:
+            GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+            set -euo pipefail
+
+            TAG="${{ github.event.release.tag_name }}"
+
+            # The checkout sits on the tag; the bump belongs on main.
+            git fetch origin main
+            git checkout --detach origin/main
+
+            CURRENT=$(grep -i '^Version:' sass/style.scss | sed -r 's/Version:\s*//I')
+
+            # Only bump the release that was just published. If main carries a
+            # different version - a bump merged earlier, a manual edit, or a
+            # re-run of this workflow after the PR went in - leave it where it
+            # is rather than pushing it further ahead.
+            if [ "v$CURRENT" != "$TAG" ]; then
+                echo "::notice::main is at $CURRENT, the release is $TAG. Nothing to bump."
+                exit 0
+            fi
+
+            NEXT=$(echo "$CURRENT" | awk -F. -v OFS=. '{ $NF += 1; print }')
+            BRANCH="bump-version-$NEXT"
+            echo "Preparing bump from $CURRENT to $NEXT on branch $BRANCH"
+
+            git checkout -B "$BRANCH"
+            sed -i -r "s/^Version:.*/Version: $NEXT/I" sass/style.scss
+
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add sass/style.scss
+            git commit -m "Bump version to $NEXT"
+            git push --force-with-lease origin "$BRANCH"
+
+            # A re-run would otherwise fail here with "already exists".
+            if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+                echo "::notice::A bump PR for $BRANCH is already open."
+                exit 0
+            fi
+
+            gh pr create \
+              --title "Bump version to $NEXT" \
+              --body "Automated version bump after the release of $TAG. Please merge to keep main updated." \
+              --base main \
+              --head "$BRANCH"
