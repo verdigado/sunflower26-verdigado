@@ -171,3 +171,14 @@ The stylesheet is compiled from the parent's sources, so a local build does not
 pick up parent changes on its own. Update `../sunflower26` and run
 `npm run compile:all` again. CI always takes the parent's latest release, so a
 new release of this theme picks it up by itself.
+
+Three things do not follow a parent release on their own and are worth a look
+when one lands:
+
+- `template-parts/header-standard.php`, a copy of the parent's, see above.
+- `functions/block-patterns.php`, which lists the hex values the patterns
+  hard-code. A pattern that introduces a new one keeps its Sunflower colour
+  until the value is added there.
+- `sass/_no-skew.scss`, which cancels the shear on highlighted words in
+  headings. It relies on the parent's own selector; if that changes, the
+  override stops matching and the shear comes back.

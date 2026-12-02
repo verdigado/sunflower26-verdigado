@@ -11,5 +11,22 @@ $sunflower-load-gruenetype: false;
 
 // Must come first: it overrides $custom-colors before the parent declares it.
 @import "colors";
+// Shared with style.scss, defines a mixin only and emits nothing by itself.
+@import "no-skew";
 // The parent editor stylesheet in full, rebuilt with the palette above.
 @import "../../sunflower26/sass/editor";
+
+// Keeps the editor in step with the front end. Scoped the same way the parent
+// scopes its own rule, one class deeper than the page stylesheet needs.
+.editor-styles-wrapper {
+
+    h1,
+    h2,
+    h3,
+    .h1,
+    .h2,
+    .h3 {
+
+        @include unskew-heading-marks;
+    }
+}

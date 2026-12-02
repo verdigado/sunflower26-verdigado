@@ -1,0 +1,17 @@
+// Sunflower sets a <mark> in a heading as a sheared box: the mark carries the
+// author's background colour, and a ::before of the same colour - 10px wider
+// on either side - sits behind it at skewX(-12deg). frontend.js copies the
+// colour into --bg for it. verdigado does not use that device anywhere, so
+// only the shear goes; the pseudo element stays, because it supplies the
+// horizontal bleed that the mark's own 7px / 10px padding does not.
+// The parent writes the rule twice, once for the page and once nested under
+// .editor-styles-wrapper, so the mixin is included from both of this theme's
+// stylesheets. Only the element selector is listed: the .mark variant is
+// Bootstrap extending mark, and the compiler adds it either way.
+
+@mixin unskew-heading-marks {
+
+    mark::before {
+        transform: none;
+    }
+}

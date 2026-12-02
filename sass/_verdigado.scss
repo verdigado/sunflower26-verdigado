@@ -18,6 +18,18 @@ body {
 }
 
 
+// --- Highlighted words in headings -------------------------------------
+// See sass/_no-skew.scss. Same selector as the parent's and later in the
+// file, so the override needs no added specificity.
+
+h1:has(mark),
+h2:has(mark),
+h3:has(mark) {
+
+    @include unskew-heading-marks;
+}
+
+
 // --- Brand -------------------------------------------------------------
 // Two images replace what the parent draws in the header: the wordmark takes
 // the brand slot on the far left, where the parent prints site title and

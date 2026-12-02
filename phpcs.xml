@@ -23,6 +23,23 @@
 	<!-- Matches the parent theme; raise it when Sunflower 26 raises it. -->
 	<config name="minimum_supported_wp_version" value="6.3"/>
 
+	<!--
+	template-parts/header-standard.php is a copy of the parent's template that
+	differs from it in two lines, see README. The rest of it follows the
+	parent's conventions, and has to:
+
+	- Its strings belong to the 'sunflower' text domain. functions/s.php in the
+	  parent loads that domain from the parent directory, so the translations
+	  are there. Renaming the domain would leave every string in the file
+	  untranslated, because this theme ships no catalogue of its own.
+	- Its template variables carry the parent's prefix.
+
+	Both sniffs are therefore switched off for that one file. Everything else
+	still applies to it, and the file stays diffable against the original,
+	which is what the README asks for after a parent release. A template part
+	written for this theme rather than inherited does not belong on the list.
+	-->
+
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
@@ -30,6 +47,7 @@
 				<element value="default"/>
 			</property>
 		</properties>
+		<exclude-pattern>*/template-parts/header-standard.php</exclude-pattern>
 	</rule>
 
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
@@ -43,6 +61,7 @@
 				<element value="SUNFLOWER_THEME"/>
 			</property>
 		</properties>
+		<exclude-pattern>*/template-parts/header-standard.php</exclude-pattern>
 	</rule>
 
 	<rule ref="WordPress.Files.FileName">
