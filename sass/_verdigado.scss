@@ -61,6 +61,34 @@ h3:has(mark) {
     height: 60px;
 }
 
+// --- Highlighted menu item ---------------------------------------------
+// Sunflower turns a main menu item into a pill with the CSS class
+// button-highlight. sunflower-verdigado, the 2.2.x child behind verdigado.com,
+// called it highlight, so menus carried over from there use that name; both
+// work here. The pill is pink as it was there, darker on hover, in either
+// colour scheme.
+// The parent paints the pill from .colorscheme-light / .colorscheme-green.
+// :is(body, .colorscheme-light) matches every body but counts as one class,
+// so these rules tie with the parent's - and win on source order - without
+// depending on a colour scheme being set.
+:is(body, .colorscheme-light) .navbar-main .navbar-nav > .nav-item:is(.button-highlight, .highlight) > a {
+    background-color: map.get($custom-colors, "klee");
+    border-radius: 9999px;
+    text-align: left;
+    padding: 11px 14px;
+    transition: background-color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+        background-color: map.get($custom-colors, "tanne");
+    }
+
+    &.nav-link {
+        color: map.get($custom-colors, "white");
+    }
+}
+
+
 // The footer corner gets the verdigado wordmark, printed by footer.php. The
 // parent sizes that slot for the near-square Grünen logo, with a minimum
 // height of 100px (70px below xl) and object-fit: contain, which would leave
