@@ -48,6 +48,7 @@
 			</property>
 		</properties>
 		<exclude-pattern>*/template-parts/header-standard.php</exclude-pattern>
+		<exclude-pattern>/footer.php</exclude-pattern>
 	</rule>
 
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
@@ -62,6 +63,7 @@
 			</property>
 		</properties>
 		<exclude-pattern>*/template-parts/header-standard.php</exclude-pattern>
+		<exclude-pattern>/footer.php</exclude-pattern>
 	</rule>
 
 	<rule ref="WordPress.Files.FileName">

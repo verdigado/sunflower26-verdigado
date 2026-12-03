@@ -70,6 +70,22 @@ function sunflower26_verdigado_print_logo() {
 }
 
 /**
+ * Print the verdigado wordmark into the footer corner, bottom right.
+ *
+ * The parent shows the custom logo there and falls back to the logo of
+ * BÜNDNIS 90/DIE GRÜNEN, which has no place on a verdigado site. The file is
+ * logo-short.png from verdigado.com. It is sized in sass/_verdigado.scss,
+ * because the parent's rules for that slot expect a near-square logo.
+ */
+function sunflower26_verdigado_print_footer_logo() {
+	printf(
+		'<img src="%s" class="img-fluid verdigado-footer-logo" alt="%s" width="1013" height="243">',
+		esc_url( sunflower_parent_or_child( 'assets/img/logo-short.png' ) ),
+		esc_attr( 'Logo verdigado eG' )
+	);
+}
+
+/**
  * Serve the recoloured stylesheet in place of the parent's.
  *
  * Our style.css is a full rebuild of the parent's, not a set of overrides, so
