@@ -6,14 +6,18 @@
 
 
 // --- Page background ---------------------------------------------------
-// verdigado pages sit on a light grey and the content blocks carry no
-// background of their own. That needs no further rules: "sand" is already
-// #f2f2f2 in the palette, so article cards and the sand footer land on the
-// same tone and stop reading as separate surfaces. Only the page itself was
-// still white, because nothing in the parent paints it - the white comes
-// from Bootstrap's body default.
+// verdigado pages sit on light grey, on every template, as on verdigado.com.
+// "sand" in the palette is exactly that grey, so article cards and the sand
+// footer land on the same tone and stop reading as separate surfaces.
+// The plain body rule is only the fallback for a site without a colour
+// scheme set: the parent paints the body from the colour-scheme selectors,
+// and those beat a bare body selector. The override therefore repeats the
+// light one with its specificity; the child stylesheet comes after the
+// parent's, so source order settles it. The green scheme keeps its dark
+// body, which is #00354e in the verdigado palette - the scheme's own dark.
 
-body {
+body,
+body.colorscheme-light {
     background-color: map.get($custom-colors, "sand");
 }
 
