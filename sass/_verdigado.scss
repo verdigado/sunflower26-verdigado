@@ -60,3 +60,23 @@ h3:has(mark) {
     width: 60px;
     height: 60px;
 }
+
+// The footer corner gets the verdigado wordmark, printed by footer.php. The
+// parent sizes that slot for the near-square Grünen logo, with a minimum
+// height of 100px (70px below xl) and object-fit: contain, which would leave
+// the 4:1 wordmark floating in empty space. Width drives the size here and
+// the height follows the file. One class more than the parent's selector, so
+// it wins in both of its breakpoints.
+.site-footer__content--bottom .footerlogo img.verdigado-footer-logo {
+    width: 220px;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: var(--grid-margin);
+
+    @include media-breakpoint-down(xl) {
+        width: 160px;
+        padding: 0;
+    }
+}

@@ -65,6 +65,13 @@ canvas. That flat background is keyed to transparent, so the mark also sits
 on the dark colour scheme; anti-aliased edges keep their blend towards the
 grey and can show a hairline there.
 
+The footer corner, bottom right, shows `assets/img/logo-short.png` - the
+"verdigado!" wordmark from verdigado.com, 1013x243 with transparency - where
+the parent puts the logo of BÜNDNIS 90/DIE GRÜNEN. It is placed by
+`footer.php`, again a copy of the parent's: the only change is that the logo
+slot prints `sunflower26_verdigado_print_footer_logo()` ahead of the parent's
+Customizer and Grünen fallbacks. **Diff it after a parent release as well.**
+
 ## Requirements
 
 The parent theme must sit next to this one as `../sunflower26` with its
@@ -175,7 +182,8 @@ new release of this theme picks it up by itself.
 Three things do not follow a parent release on their own and are worth a look
 when one lands:
 
-- `template-parts/header-standard.php`, a copy of the parent's, see above.
+- `template-parts/header-standard.php` and `footer.php`, copies of the
+  parent's, see above.
 - `functions/block-patterns.php`, which lists the hex values the patterns
   hard-code. A pattern that introduces a new one keeps its Sunflower colour
   until the value is added there.
